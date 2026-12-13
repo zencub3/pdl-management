@@ -73,6 +73,7 @@
     <a href="{{ route('cpj.pdls.index') }}">
         PDL Directory
     </a>
+    <a href="{{ route('cpj.documents.history') }}">Document History</a>
 
 </nav>
 

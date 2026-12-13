@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pdl;
+use App\Models\DocumentGeneration;
 use App\Services\PdlPdfService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 
 class PdlPrintController extends Controller
@@ -133,10 +135,20 @@ class PdlPrintController extends Controller
 
         };
 
+        $generation = DocumentGeneration::create([
+            'reference' => (string) Str::uuid(),
+            'pdl_id' => $pdl->id,
+            'document_type' => $type,
+            'generated_by' => $request->user()->id,
+            'verification_status' => 'draft',
+            'template_version' => $document['template_version'] ?? 'original-pdf-v1',
+        ]);
+
         Log::info('PDL document generated', [
             'actor_id' => $request->user()->id,
             'record_id' => $pdl->id,
             'document_type' => $type,
+            'generation_reference' => $generation->reference,
         ]);
 
         return response($pdf, 200, [

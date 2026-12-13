@@ -92,7 +92,11 @@
 
         <a class="button"
            href="{{ route('cpj.documents.index') }}">
-            Print PDL Registration
+            Official Document Generator
+        </a>
+
+        <a class="button" href="{{ route('cpj.documents.history') }}">
+            Document Generation History
         </a>
 
         <a class="button" href="{{ route('cpj.gcta.index') }}">
@@ -101,12 +105,32 @@
 
     </div>
 
-    <h4>Upcoming Modules</h4>
+    <h4>Records Overview</h4>
+    <p>Active registered PDL records: <strong>{{ $registeredPdlCount }}</strong></p>
+    <p>Documents generated: <strong>{{ $generatedDocumentCount }}</strong></p>
+    <p>Computation drafts awaiting review: <strong>{{ $pendingReviewCount }}</strong></p>
 
-    <ul>
-        <li>Additional Official Documents</li>
-        <li>GCTA Computation Assistance</li>
-    </ul>
+    <h4>Recent Admissions</h4>
+    @if($recentAdmissions->isEmpty())
+        <p>No active admissions recorded.</p>
+    @else
+        <ul>
+        @foreach($recentAdmissions as $pdl)
+            <li><a href="{{ route('cpj.pdls.show', $pdl) }}">{{ $pdl->full_name }}</a> — {{ $pdl->admission_date?->format('M d, Y') ?? 'Date unavailable' }}</li>
+        @endforeach
+        </ul>
+    @endif
+
+    <h4>Recent Document Activity</h4>
+    @if($recentActivities->isEmpty())
+        <p>No documents have been generated.</p>
+    @else
+        <ul>
+        @foreach($recentActivities as $activity)
+            <li>{{ $documents[$activity->document_type]['name'] ?? $activity->document_type }} for {{ $activity->pdl?->full_name ?? 'Unavailable PDL record' }} by {{ $activity->officer?->name ?? 'Unavailable account' }} ({{ $activity->created_at->timezone('Asia/Manila')->diffForHumans() }})</li>
+        @endforeach
+        </ul>
+    @endif
 
 
 

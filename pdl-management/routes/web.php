@@ -12,6 +12,8 @@ use App\Http\Controllers\GctaReviewController;
 use App\Http\Controllers\GctaEstimateController;
 use App\Http\Controllers\GctaPrintController;
 use App\Http\Controllers\GctaExcelComparisonController;
+use App\Http\Controllers\CpjDashboardController;
+use App\Http\Controllers\DocumentGenerationController;
 
 use App\Http\Middleware\EnsureCpjApproved;
 use App\Http\Middleware\EnsureCpjRole;
@@ -33,7 +35,7 @@ Route::prefix('cpj')->name('cpj.')->group(function () {
     Route::middleware(EnsureCpjApproved::class)->group(function () {
 
         // Dashboard
-        Route::get('/dashboard', fn () => view('cpj.dashboard'))->name('dashboard');
+        Route::get('/dashboard', CpjDashboardController::class)->name('dashboard');
 
         // Paralegal Officer
         Route::middleware(EnsureCpjRole::class . ':paralegal')->group(function () {
@@ -55,6 +57,7 @@ Route::prefix('cpj')->name('cpj.')->group(function () {
 
             // Official Document Generator
             Route::get('/documents', [PdlPrintController::class, 'index'])->name('documents.index');
+            Route::get('/documents/history', [DocumentGenerationController::class, 'index'])->name('documents.history');
             Route::get('/documents/search', [PdlPrintController::class, 'search'])->middleware('throttle:120,1')->name('documents.search');
             Route::get('/documents/registration/{pdl}', [PdlPrintController::class, 'registration'])->name('documents.registration');
             Route::get('/documents/generate/{pdl}/{type}', [PdlPrintController::class, 'generate'])->name('documents.generate');
