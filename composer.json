@@ -1,0 +1,6 @@
+{
+    "require": {
+        "setasign/fpdi": "*",
+        "tecnickcom/tcpdf": "*"
+    }
+}
